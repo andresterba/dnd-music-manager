@@ -25,22 +25,22 @@ jobs:
 
     steps:
       - name: Checkout
-        # actions/checkout@v5
-        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+        # actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
 
       - name: Set up Go
-        # actions/setup-go@v6
-        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c
+        # actions/setup-go@v7.1.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version: ${{ matrix.go.go-version }}
           go-version-file: ${{ matrix.go.go-version-file }}
 
       - name: Build and vet
-        # geomys/sandboxed-step@v1.2.1 — runs inside gVisor to prevent malicious
+        # geomys/sandboxed-step@v1.2.2 — runs inside gVisor to prevent malicious
         # dependency code from exfiltrating secrets or damaging the runner.
-        uses: geomys/sandboxed-step@7d75eb49d17fdeeb3656b3a57d35932d205bcfb9
+        uses: geomys/sandboxed-step@a6bfc174e532cea4f378e3427bcde8b714c2e810
         with:
           run: |
             if [ "${{ matrix.deps }}" = "latest" ]; then
