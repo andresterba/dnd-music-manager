@@ -343,8 +343,8 @@ Both the upload and edit-track modals share a tag input component:
 
 ### Dockerfile (multi-stage)
 
-1. **Stage 1 (`builder`)** — `golang:1.26.1-alpine`: copies source, runs `go mod download`, builds a statically linked binary with `CGO_ENABLED=0 GOOS=linux`.
-2. **Stage 2 (runtime)** — `alpine:3.23`: installs `ca-certificates` and `tzdata`, then copies only the binary and `web/` directory. Final image is small (~20 MB).
+1. **Stage 1 (`builder`)** — `golang:1.27.5-alpine`: copies source, runs `go mod download`, builds a statically linked binary with `CGO_ENABLED=0 GOOS=linux`.
+2. **Stage 2 (runtime)** — `alpine:3.25`: installs `ca-certificates` and `tzdata`, then copies only the binary and `web/` directory. Final image is small (~20 MB).
 
 ### docker-compose.yml
 
